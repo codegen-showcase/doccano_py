@@ -1,0 +1,4382 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "doccano API",
+        "description": "doccano API description",
+        "license": {
+            "name": "MIT License"
+        },
+        "version": "v1"
+    },
+    "servers": [
+        {
+            "url": "https://doccano.nammu21.com",
+            "description": "Nammu21 server for the doccano API"
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "Basic": {
+                "type": "http",
+                "scheme": "basic"
+            }
+        },
+        "schemas": {
+            "SocialLogin": {
+                "type": "object",
+                "properties": {
+                    "access_token": {
+                        "title": "Access token",
+                        "type": "string"
+                    },
+                    "code": {
+                        "title": "Code",
+                        "type": "string"
+                    },
+                    "id_token": {
+                        "title": "Id token",
+                        "type": "string"
+                    }
+                }
+            },
+            "Login": {
+                "required": [
+                    "password"
+                ],
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "title": "Username",
+                        "type": "string"
+                    },
+                    "email": {
+                        "title": "Email",
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "password": {
+                        "title": "Password",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "PasswordChange": {
+                "required": [
+                    "new_password1",
+                    "new_password2"
+                ],
+                "type": "object",
+                "properties": {
+                    "new_password1": {
+                        "title": "New password1",
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1
+                    },
+                    "new_password2": {
+                        "title": "New password2",
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1
+                    }
+                }
+            },
+            "PasswordReset": {
+                "required": [
+                    "email"
+                ],
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "title": "Email",
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    }
+                }
+            },
+            "PasswordResetConfirm": {
+                "required": [
+                    "new_password1",
+                    "new_password2",
+                    "uid",
+                    "token"
+                ],
+                "type": "object",
+                "properties": {
+                    "new_password1": {
+                        "title": "New password1",
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1
+                    },
+                    "new_password2": {
+                        "title": "New password2",
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1
+                    },
+                    "uid": {
+                        "title": "Uid",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "token": {
+                        "title": "Token",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "UserDetails": {
+                "required": [
+                    "username"
+                ],
+                "type": "object",
+                "properties": {
+                    "pk": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "title": "Username",
+                        "description": "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+                        "type": "string",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150,
+                        "minLength": 1
+                    },
+                    "email": {
+                        "title": "Email address",
+                        "type": "string",
+                        "format": "email",
+                        "readOnly": true,
+                        "minLength": 1
+                    },
+                    "first_name": {
+                        "title": "First name",
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "title": "Last name",
+                        "type": "string",
+                        "maxLength": 150
+                    }
+                }
+            },
+            "ProjectPolymorphic": {
+                "type": "object",
+                "properties": {}
+            },
+            "Assignment": {
+                "required": [
+                    "assignee",
+                    "example"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "Id",
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "assignee": {
+                        "title": "Assignee",
+                        "type": "integer"
+                    },
+                    "example": {
+                        "title": "Example",
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "title": "Created at",
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "title": "Updated at",
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                }
+            },
+            "AutoLabelingConfig": {
+                "required": [
+                    "model_name",
+                    "task_type"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "model_name": {
+                        "title": "Model name",
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1
+                    },
+                    "model_attrs": {
+                        "title": "Model attrs",
+                        "type": "object"
+                    },
+                    "template": {
+                        "title": "Template",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "label_mapping": {
+                        "title": "Label mapping",
+                        "type": "object"
+                    },
+                    "default": {
+                        "title": "Default",
+                        "type": "boolean"
+                    },
+                    "task_type": {
+                        "title": "Task type",
+                        "type": "string",
+                        "enum": [
+                            "Category",
+                            "Span",
+                            "Text",
+                            "Relation"
+                        ]
+                    }
+                }
+            },
+            "CategoryType": {
+                "required": [
+                    "text"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "text": {
+                        "title": "Text",
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1
+                    },
+                    "prefix_key": {
+                        "title": "Prefix key",
+                        "type": "string",
+                        "enum": [
+                            "ctrl",
+                            "shift",
+                            "ctrl shift"
+                        ],
+                        "nullable": true
+                    },
+                    "suffix_key": {
+                        "title": "Suffix key",
+                        "type": "string",
+                        "enum": [
+                            "0",
+                            "1",
+                            "2",
+                            "3",
+                            "4",
+                            "5",
+                            "6",
+                            "7",
+                            "8",
+                            "9",
+                            "a",
+                            "b",
+                            "c",
+                            "d",
+                            "e",
+                            "f",
+                            "g",
+                            "h",
+                            "i",
+                            "j",
+                            "k",
+                            "l",
+                            "m",
+                            "n",
+                            "o",
+                            "p",
+                            "q",
+                            "r",
+                            "s",
+                            "t",
+                            "u",
+                            "v",
+                            "w",
+                            "x",
+                            "y",
+                            "z"
+                        ],
+                        "nullable": true
+                    },
+                    "background_color": {
+                        "title": "Background color",
+                        "type": "string",
+                        "maxLength": 7,
+                        "minLength": 1
+                    },
+                    "text_color": {
+                        "title": "Text color",
+                        "type": "string",
+                        "maxLength": 7,
+                        "minLength": 1
+                    }
+                }
+            },
+            "Comment": {
+                "required": [
+                    "text"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "user": {
+                        "title": "User",
+                        "type": "integer",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "username": {
+                        "title": "Username",
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "example": {
+                        "title": "Example",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "text": {
+                        "title": "Text",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "created_at": {
+                        "title": "Created at",
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                }
+            },
+            "Example": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "filename": {
+                        "title": "Filename",
+                        "type": "string",
+                        "readOnly": true,
+                        "format": "uri"
+                    },
+                    "meta": {
+                        "title": "Meta",
+                        "type": "object"
+                    },
+                    "annotation_approver": {
+                        "title": "Annotation approver",
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "comment_count": {
+                        "title": "Comment count",
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "text": {
+                        "title": "Text",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "is_confirmed": {
+                        "title": "Is confirmed",
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "upload_name": {
+                        "title": "Upload name",
+                        "type": "string",
+                        "readOnly": true,
+                        "minLength": 1
+                    },
+                    "score": {
+                        "title": "Score",
+                        "type": "number"
+                    },
+                    "assignments": {
+                        "title": "Assignments",
+                        "type": "string",
+                        "readOnly": true
+                    }
+                }
+            },
+            "ExampleState": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "example": {
+                        "title": "Example",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "confirmed_by": {
+                        "title": "Confirmed by",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "confirmed_at": {
+                        "title": "Confirmed at",
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                }
+            },
+            "Member": {
+                "required": [
+                    "user",
+                    "role"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "user": {
+                        "title": "User",
+                        "type": "integer"
+                    },
+                    "role": {
+                        "title": "Role",
+                        "type": "integer"
+                    },
+                    "username": {
+                        "title": "Username",
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "rolename": {
+                        "title": "Rolename",
+                        "type": "string",
+                        "readOnly": true
+                    }
+                }
+            },
+            "RelationType": {
+                "required": [
+                    "text"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "text": {
+                        "title": "Text",
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1
+                    },
+                    "prefix_key": {
+                        "title": "Prefix key",
+                        "type": "string",
+                        "enum": [
+                            "ctrl",
+                            "shift",
+                            "ctrl shift"
+                        ],
+                        "nullable": true
+                    },
+                    "suffix_key": {
+                        "title": "Suffix key",
+                        "type": "string",
+                        "enum": [
+                            "0",
+                            "1",
+                            "2",
+                            "3",
+                            "4",
+                            "5",
+                            "6",
+                            "7",
+                            "8",
+                            "9",
+                            "a",
+                            "b",
+                            "c",
+                            "d",
+                            "e",
+                            "f",
+                            "g",
+                            "h",
+                            "i",
+                            "j",
+                            "k",
+                            "l",
+                            "m",
+                            "n",
+                            "o",
+                            "p",
+                            "q",
+                            "r",
+                            "s",
+                            "t",
+                            "u",
+                            "v",
+                            "w",
+                            "x",
+                            "y",
+                            "z"
+                        ],
+                        "nullable": true
+                    },
+                    "background_color": {
+                        "title": "Background color",
+                        "type": "string",
+                        "maxLength": 7,
+                        "minLength": 1
+                    },
+                    "text_color": {
+                        "title": "Text color",
+                        "type": "string",
+                        "maxLength": 7,
+                        "minLength": 1
+                    }
+                }
+            },
+            "SpanType": {
+                "required": [
+                    "text"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "text": {
+                        "title": "Text",
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1
+                    },
+                    "prefix_key": {
+                        "title": "Prefix key",
+                        "type": "string",
+                        "enum": [
+                            "ctrl",
+                            "shift",
+                            "ctrl shift"
+                        ],
+                        "nullable": true
+                    },
+                    "suffix_key": {
+                        "title": "Suffix key",
+                        "type": "string",
+                        "enum": [
+                            "0",
+                            "1",
+                            "2",
+                            "3",
+                            "4",
+                            "5",
+                            "6",
+                            "7",
+                            "8",
+                            "9",
+                            "a",
+                            "b",
+                            "c",
+                            "d",
+                            "e",
+                            "f",
+                            "g",
+                            "h",
+                            "i",
+                            "j",
+                            "k",
+                            "l",
+                            "m",
+                            "n",
+                            "o",
+                            "p",
+                            "q",
+                            "r",
+                            "s",
+                            "t",
+                            "u",
+                            "v",
+                            "w",
+                            "x",
+                            "y",
+                            "z"
+                        ],
+                        "nullable": true
+                    },
+                    "background_color": {
+                        "title": "Background color",
+                        "type": "string",
+                        "maxLength": 7,
+                        "minLength": 1
+                    },
+                    "text_color": {
+                        "title": "Text color",
+                        "type": "string",
+                        "maxLength": 7,
+                        "minLength": 1
+                    }
+                }
+            },
+            "Tag": {
+                "required": [
+                    "text"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "project": {
+                        "title": "Project",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "text": {
+                        "title": "Text",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "Role": {
+                "required": [
+                    "name"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "title": "Name",
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1
+                    }
+                }
+            },
+            "User": {
+                "required": [
+                    "username"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "title": "Username",
+                        "description": "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+                        "type": "string",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150,
+                        "minLength": 1
+                    },
+                    "is_superuser": {
+                        "title": "Superuser status",
+                        "description": "Designates that this user has all permissions without explicitly assigning them.",
+                        "type": "boolean"
+                    },
+                    "is_staff": {
+                        "title": "Staff status",
+                        "description": "Designates whether the user can log into this admin site.",
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Register": {
+                "required": [
+                    "username",
+                    "password1",
+                    "password2"
+                ],
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "title": "Username",
+                        "type": "string",
+                        "maxLength": 150,
+                        "minLength": 1
+                    },
+                    "email": {
+                        "title": "Email",
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "password1": {
+                        "title": "Password1",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "password2": {
+                        "title": "Password2",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            }
+        }
+    },
+    "security": [
+        {
+            "Basic": []
+        }
+    ],
+    "paths": {
+        "/social/complete/okta-oauth2/": {
+            "post": {
+                "operationId": "social_complete_okta-oauth2_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SocialLogin"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SocialLogin"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "social"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SocialLogin"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        },
+        "/v1/auth/login/": {
+            "post": {
+                "operationId": "auth_login_create",
+                "description": "Check the credentials and return the REST Token\nif the credentials are valid and authenticated.\nCalls Django Auth login method to register User ID\nin Django session framework\n\nAccept the following POST parameters: username, password\nReturn the REST Framework Token Object's key.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Login"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Login"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Login"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        },
+        "/v1/auth/logout/": {
+            "get": {
+                "operationId": "auth_logout_list",
+                "summary": "Calls Django logout method and delete the Token object\nassigned to the current User object.",
+                "description": "Accepts/Returns nothing.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "auth_logout_create",
+                "summary": "Calls Django logout method and delete the Token object\nassigned to the current User object.",
+                "description": "Accepts/Returns nothing.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/auth/password/change/": {
+            "post": {
+                "operationId": "auth_password_change_create",
+                "summary": "Calls Django Auth SetPasswordForm save method.",
+                "description": "Accepts the following POST parameters: new_password1, new_password2\nReturns the success/fail message.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasswordChange"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasswordChange"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordChange"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        },
+        "/v1/auth/password/reset/": {
+            "post": {
+                "operationId": "auth_password_reset_create",
+                "summary": "Calls Django Auth PasswordResetForm save method.",
+                "description": "Accepts the following POST parameters: email\nReturns the success/fail message.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasswordReset"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasswordReset"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordReset"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        },
+        "/v1/auth/password/reset/confirm/": {
+            "post": {
+                "operationId": "auth_password_reset_confirm_create",
+                "summary": "Password reset e-mail link is confirmed, therefore\nthis resets the user's password.",
+                "description": "Accepts the following POST parameters: token, uid,\n    new_password1, new_password2\nReturns the success/fail message.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasswordResetConfirm"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasswordResetConfirm"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordResetConfirm"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        },
+        "/v1/auth/user/": {
+            "get": {
+                "operationId": "auth_user_read",
+                "summary": "Reads and updates UserModel fields\nAccepts GET, PUT, PATCH methods.",
+                "description": "Default accepted fields: username, first_name, last_name\nDefault display fields: pk, username, email, first_name, last_name\nRead-only fields: pk, email\n\nReturns UserModel fields.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDetails"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDetails"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "auth_user_update",
+                "summary": "Reads and updates UserModel fields\nAccepts GET, PUT, PATCH methods.",
+                "description": "Default accepted fields: username, first_name, last_name\nDefault display fields: pk, username, email, first_name, last_name\nRead-only fields: pk, email\n\nReturns UserModel fields.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDetails"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDetails"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserDetails"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "auth_user_partial_update",
+                "summary": "Reads and updates UserModel fields\nAccepts GET, PUT, PATCH methods.",
+                "description": "Default accepted fields: username, first_name, last_name\nDefault display fields: pk, username, email, first_name, last_name\nRead-only fields: pk, email\n\nReturns UserModel fields.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDetails"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDetails"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserDetails"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        },
+        "/v1/fp/fetch/": {
+            "get": {
+                "operationId": "fp_fetch_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/fp/load/": {
+            "get": {
+                "operationId": "fp_load_list",
+                "description": "Expect the upload ID to be provided with the 'id' parameter\nThis may be either an upload_id that is stored in the StoredUpload\ntable or it may be the path to a file (relative to the fixed upload\ndirectory specified by the DJANGO_DRF_FILEPOND_FILE_STORE_PATH\nsetting parameter).",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/fp/patch/{chunk_id}": {
+            "patch": {
+                "operationId": "fp_patch_partial_update",
+                "description": "This view handles a PATCH request containing a file chunk as part of the\nfilepond chunked upload support. The chunk will relate to an existing\nchunked upload configuration created when a new chunked upload request\nwas made to the ProcessView.",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "chunk_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/fp/process/": {
+            "post": {
+                "operationId": "fp_process_create",
+                "description": "This view receives an uploaded file from the filepond client. It\nstores the file in a temporary location and generates a unique ID which\nit associates with the temporary upload. The unique ID is returned to\nthe client. If and when the parent form is finally submitted, the unique\nID is provided and the file is then moved from the temporary store into\npermanent storage in line with the requirements of the parent application.",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/fp/restore/": {
+            "get": {
+                "operationId": "fp_restore_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/fp/revert/": {
+            "delete": {
+                "operationId": "fp_revert_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/me": {
+            "get": {
+                "operationId": "me_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/projects": {
+            "get": {
+                "operationId": "projects_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results to return per page.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "The initial index from which to return the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ProjectPolymorphic"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ProjectPolymorphic"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProjectPolymorphic"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_bulk_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/projects/{project_id}": {
+            "get": {
+                "operationId": "projects_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProjectPolymorphic"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProjectPolymorphic"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProjectPolymorphic"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_by_id_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/assignments": {
+            "get": {
+                "operationId": "projects_assignments_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results to return per page.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "The initial index from which to return the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Assignment"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Assignment"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_assignments_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Assignment"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/assignments/bulk_assign": {
+            "post": {
+                "operationId": "projects_assignments_bulk_assign_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/assignments/reset": {
+            "delete": {
+                "operationId": "projects_assignments_reset_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/assignments/{assignment_id}": {
+            "get": {
+                "operationId": "projects_assignments_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_assignments_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Assignment"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_assignments_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Assignment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Assignment"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_assignments_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "assignment_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/configs": {
+            "get": {
+                "operationId": "projects_auto-labeling_configs_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AutoLabelingConfig"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AutoLabelingConfig"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_auto-labeling_configs_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AutoLabelingConfig"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/configs/{config_id}": {
+            "get": {
+                "operationId": "projects_auto-labeling_configs_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_auto-labeling_configs_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AutoLabelingConfig"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_auto-labeling_configs_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AutoLabelingConfig"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AutoLabelingConfig"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_auto-labeling_configs_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "config_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/label-extractor-testing": {
+            "post": {
+                "operationId": "projects_auto-labeling_label-extractor-testing_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/label-mapper-testing": {
+            "post": {
+                "operationId": "projects_auto-labeling_label-mapper-testing_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/request-testing": {
+            "post": {
+                "operationId": "projects_auto-labeling_request-testing_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/templates": {
+            "get": {
+                "operationId": "projects_auto-labeling_templates_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/auto-labeling/templates/{option_name}": {
+            "get": {
+                "operationId": "projects_auto-labeling_templates_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "option_name",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/catalog": {
+            "get": {
+                "operationId": "projects_catalog_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/category-type-upload": {
+            "post": {
+                "operationId": "projects_category-type-upload_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/category-types": {
+            "get": {
+                "operationId": "projects_category-types_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CategoryType"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CategoryType"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_category-types_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CategoryType"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_category_types_bulk_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/category-types/{label_id}": {
+            "get": {
+                "operationId": "projects_category-types_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_category-types_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CategoryType"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_category-types_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CategoryType"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_category_types_by_id_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "label_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/clone": {
+            "post": {
+                "operationId": "projects_clone_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/comments": {
+            "get": {
+                "operationId": "projects_comments_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results to return per page.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "The initial index from which to return the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Comment"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Comment"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_comments_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Comment"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_comments_bulk_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/comments/{comment_id}": {
+            "get": {
+                "operationId": "projects_comments_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_comments_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Comment"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_comments_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Comment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Comment"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_comments_by_id_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "comment_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/download": {
+            "get": {
+                "operationId": "projects_download_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_download_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/download-format": {
+            "get": {
+                "operationId": "projects_download-format_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/examples": {
+            "get": {
+                "operationId": "projects_examples_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "project",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "text",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "created_at",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "updated_at",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "label",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "confirmed",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results to return per page.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "The initial index from which to return the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Example"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Example"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_examples_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Example"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_examples_bulk_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/examples/{example_id}": {
+            "get": {
+                "operationId": "projects_examples_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_examples_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Example"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_examples_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Example"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Example"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_examples_by_id_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "example_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/examples/{example_id}/states": {
+            "get": {
+                "operationId": "projects_examples_states_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results to return per page.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "The initial index from which to return the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ExampleState"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "required": [
+                                        "count",
+                                        "results"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer"
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "format": "uri",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ExampleState"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_examples_states_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExampleState"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExampleState"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ExampleState"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": [
+                {
+                    "name": "example_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/members": {
+            "get": {
+                "operationId": "projects_members_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Member"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Member"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_members_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Member"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_members_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/members/{member_id}": {
+            "get": {
+                "operationId": "projects_members_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_members_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Member"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_members_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Member"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": [
+                {
+                    "name": "member_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/metrics/category-distribution": {
+            "get": {
+                "operationId": "projects_metrics_category-distribution_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/metrics/member-progress": {
+            "get": {
+                "operationId": "projects_metrics_member-progress_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/metrics/progress": {
+            "get": {
+                "operationId": "projects_metrics_progress_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/metrics/relation-distribution": {
+            "get": {
+                "operationId": "projects_metrics_relation-distribution_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/metrics/span-distribution": {
+            "get": {
+                "operationId": "projects_metrics_span-distribution_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/my-role": {
+            "get": {
+                "operationId": "projects_my-role_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/relation-type-upload": {
+            "post": {
+                "operationId": "projects_relation-type-upload_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/relation-types": {
+            "get": {
+                "operationId": "projects_relation-types_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/RelationType"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/RelationType"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_relation-types_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RelationType"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_relation_types_bulk_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/relation-types/{label_id}": {
+            "get": {
+                "operationId": "projects_relation-types_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_relation-types_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RelationType"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_relation-types_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RelationType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RelationType"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_relation_types_by_id_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "label_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/span-type-upload": {
+            "post": {
+                "operationId": "projects_span-type-upload_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/span-types": {
+            "get": {
+                "operationId": "projects_span-types_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SpanType"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SpanType"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_span-types_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpanType"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_span_types_bulk_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/span-types/{label_id}": {
+            "get": {
+                "operationId": "projects_span-types_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "put": {
+                "operationId": "projects_span-types_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpanType"
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "projects_span-types_partial_update",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SpanType"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpanType"
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "projects_span_types_by_id_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "label_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/tags": {
+            "get": {
+                "operationId": "projects_tags_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Tag"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Tag"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "post": {
+                "operationId": "projects_tags_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Tag"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Tag"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Tag"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/tags/{tag_id}": {
+            "delete": {
+                "operationId": "projects_tags_delete",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                },
+                {
+                    "name": "tag_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/projects/{project_id}/upload": {
+            "post": {
+                "operationId": "projects_upload_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "project_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/roles": {
+            "get": {
+                "operationId": "roles_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Role"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Role"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/social/links/": {
+            "get": {
+                "operationId": "social_links_list",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/tasks/status/{task_id}": {
+            "get": {
+                "operationId": "tasks_status_read",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "task_id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {"type": "string"}
+                }
+            ]
+        },
+        "/v1/users": {
+            "get": {
+                "operationId": "users_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ]
+            },
+            "parameters": []
+        },
+        "/v1/users/create": {
+            "post": {
+                "operationId": "users_create_create",
+                "description": "",
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Register"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Register"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Register"
+                            }
+                        }
+                    }
+                }
+            },
+            "parameters": []
+        }
+    }
+}

@@ -1,0 +1,342 @@
+api: doccano
+languages:
+  java:
+    sdk_name: doccanojava
+    ci_cd:
+    - github
+    group_id: com.yourorg
+  python:
+    sdk_name: doccano_py
+    ci_cd:
+    - github
+    llm_coding_assistants:
+    - claude_code
+    - cursor
+    - gemini
+    - github_copilot
+  typescript:
+    sdk_name: doccano_ts
+    ci_cd:
+    - github
+    llm_coding_assistants:
+    - claude_code
+    - cursor
+    - gemini
+    - github_copilot
+  rust:
+    sdk_name: doccano_rs
+    ci_cd:
+    - github
+    cli: false
+  go:
+    sdk_name: doccano_go
+    ci_cd:
+    - github
+  csharp:
+    sdk_name: DoccanoCSharp
+    ci_cd:
+    - github
+servers:
+- url: https://doccano.nammu21.com
+  name: nammu
+  default: true
+auths:
+- id: Basic
+  username_param: username
+  password_param: password
+default_module_structure: path
+modules:
+- path: social.complete.okta_oauth2
+  operations:
+  - id: social_complete_okta-oauth2_create
+    function_name: create
+- path: auth
+  operations:
+  - id: auth_login_create
+    function_name: login
+  - id: auth_logout_create
+    function_name: logout
+  - id: auth_logout_list
+    function_name: list
+- path: auth.password
+  operations:
+  - id: auth_password_change_create
+    function_name: change
+  - id: auth_password_reset_create
+    function_name: reset
+  - id: auth_password_reset_confirm_create
+    function_name: reset_confirm
+- path: auth.user
+  operations:
+  - id: auth_user_partial_update
+    function_name: patch
+  - id: auth_user_read
+    function_name: list
+  - id: auth_user_update
+    function_name: update
+- path: fp
+  operations:
+  - id: fp_fetch_list
+    function_name: fetch_list
+  - id: fp_load_list
+    function_name: load_list
+  - id: fp_patch_partial_update
+    function_name: patch
+  - id: fp_process_create
+    function_name: process
+  - id: fp_restore_list
+    function_name: restore_list
+  - id: fp_revert_delete
+    function_name: revert
+- path: me
+  operations:
+  - id: me_list
+    function_name: list
+- path: projects
+  operations:
+  - id: projects_bulk_delete
+    function_name: bulk_delete
+  - id: projects_by_id_delete
+    function_name: delete
+  - id: projects_create
+    function_name: create
+  - id: projects_list
+    function_name: list
+  - id: projects_partial_update
+    function_name: patch
+  - id: projects_read
+    function_name: get
+  - id: projects_update
+    function_name: update
+  - id: projects_clone_create
+    function_name: clone
+- path: projects.assignments
+  operations:
+  - id: projects_assignments_create
+    function_name: create
+  - id: projects_assignments_delete
+    function_name: delete
+  - id: projects_assignments_list
+    function_name: list
+  - id: projects_assignments_partial_update
+    function_name: patch
+  - id: projects_assignments_read
+    function_name: get
+  - id: projects_assignments_update
+    function_name: update
+  - id: projects_assignments_bulk_assign_create
+    function_name: bulk_assign
+  - id: projects_assignments_reset_delete
+    function_name: reset
+- path: projects.auto_labeling.configs
+  operations:
+  - id: projects_auto-labeling_configs_create
+    function_name: create
+  - id: projects_auto-labeling_configs_delete
+    function_name: delete
+  - id: projects_auto-labeling_configs_list
+    function_name: list
+  - id: projects_auto-labeling_configs_partial_update
+    function_name: patch
+  - id: projects_auto-labeling_configs_read
+    function_name: get
+  - id: projects_auto-labeling_configs_update
+    function_name: update
+- path: projects.auto_labeling.label_extractor_testing
+  operations:
+  - id: projects_auto-labeling_label-extractor-testing_create
+    function_name: create
+- path: projects.auto_labeling.label_mapper_testing
+  operations:
+  - id: projects_auto-labeling_label-mapper-testing_create
+    function_name: create
+- path: projects.auto_labeling.request_testing
+  operations:
+  - id: projects_auto-labeling_request-testing_create
+    function_name: create
+- path: projects.auto_labeling.templates
+  operations:
+  - id: projects_auto-labeling_templates_list
+    function_name: list
+  - id: projects_auto-labeling_templates_read
+    function_name: get
+- path: projects.catalog
+  operations:
+  - id: projects_catalog_list
+    function_name: list
+- path: projects.category_type_upload
+  operations:
+  - id: projects_category-type-upload_create
+    function_name: create
+- path: projects.category_types
+  operations:
+  - id: projects_category-types_create
+    function_name: create
+  - id: projects_category-types_list
+    function_name: list
+  - id: projects_category-types_partial_update
+    function_name: patch
+  - id: projects_category-types_read
+    function_name: get
+  - id: projects_category-types_update
+    function_name: update
+  - id: projects_category_types_bulk_delete
+    function_name: bulk_delete
+  - id: projects_category_types_by_id_delete
+    function_name: delete
+- path: projects.comments
+  operations:
+  - id: projects_comments_bulk_delete
+    function_name: bulk_delete
+  - id: projects_comments_by_id_delete
+    function_name: delete
+  - id: projects_comments_create
+    function_name: create
+  - id: projects_comments_list
+    function_name: list
+  - id: projects_comments_partial_update
+    function_name: patch
+  - id: projects_comments_read
+    function_name: get
+  - id: projects_comments_update
+    function_name: update
+- path: projects.download
+  operations:
+  - id: projects_download_create
+    function_name: create
+  - id: projects_download_list
+    function_name: list
+- path: projects.download_format
+  operations:
+  - id: projects_download-format_list
+    function_name: list
+- path: projects.examples
+  operations:
+  - id: projects_examples_bulk_delete
+    function_name: bulk_delete
+  - id: projects_examples_by_id_delete
+    function_name: delete
+  - id: projects_examples_create
+    function_name: create
+  - id: projects_examples_list
+    function_name: list
+  - id: projects_examples_partial_update
+    function_name: patch
+  - id: projects_examples_read
+    function_name: get
+  - id: projects_examples_update
+    function_name: update
+- path: projects.examples.states
+  operations:
+  - id: projects_examples_states_create
+    function_name: create
+  - id: projects_examples_states_list
+    function_name: list
+- path: projects.members
+  operations:
+  - id: projects_members_create
+    function_name: create
+  - id: projects_members_delete
+    function_name: delete
+  - id: projects_members_list
+    function_name: list
+  - id: projects_members_partial_update
+    function_name: patch
+  - id: projects_members_read
+    function_name: get
+  - id: projects_members_update
+    function_name: update
+- path: projects.metrics.category_distribution
+  operations:
+  - id: projects_metrics_category-distribution_list
+    function_name: list
+- path: projects.metrics.member_progress
+  operations:
+  - id: projects_metrics_member-progress_list
+    function_name: list
+- path: projects.metrics.progress
+  operations:
+  - id: projects_metrics_progress_list
+    function_name: list
+- path: projects.metrics.relation_distribution
+  operations:
+  - id: projects_metrics_relation-distribution_list
+    function_name: list
+- path: projects.metrics.span_distribution
+  operations:
+  - id: projects_metrics_span-distribution_list
+    function_name: list
+- path: projects.my_role
+  operations:
+  - id: projects_my-role_read
+    function_name: list
+- path: projects.relation_type_upload
+  operations:
+  - id: projects_relation-type-upload_create
+    function_name: create
+- path: projects.relation_types
+  operations:
+  - id: projects_relation-types_create
+    function_name: create
+  - id: projects_relation-types_list
+    function_name: list
+  - id: projects_relation-types_partial_update
+    function_name: patch
+  - id: projects_relation-types_read
+    function_name: get
+  - id: projects_relation-types_update
+    function_name: update
+  - id: projects_relation_types_bulk_delete
+    function_name: bulk_delete
+  - id: projects_relation_types_by_id_delete
+    function_name: delete
+- path: projects.span_type_upload
+  operations:
+  - id: projects_span-type-upload_create
+    function_name: create
+- path: projects.span_types
+  operations:
+  - id: projects_span-types_create
+    function_name: create
+  - id: projects_span-types_list
+    function_name: list
+  - id: projects_span-types_partial_update
+    function_name: patch
+  - id: projects_span-types_read
+    function_name: get
+  - id: projects_span-types_update
+    function_name: update
+  - id: projects_span_types_bulk_delete
+    function_name: delete
+  - id: projects_span_types_by_id_delete
+    function_name: delete_1
+- path: projects.tags
+  operations:
+  - id: projects_tags_create
+    function_name: create
+  - id: projects_tags_delete
+    function_name: delete
+  - id: projects_tags_list
+    function_name: list
+- path: projects.upload
+  operations:
+  - id: projects_upload_create
+    function_name: create
+- path: roles
+  operations:
+  - id: roles_list
+    function_name: list
+- path: social.links
+  operations:
+  - id: social_links_list
+    function_name: list
+- path: tasks.status
+  operations:
+  - id: tasks_status_read
+    function_name: get
+- path: users
+  operations:
+  - id: users_list
+    function_name: list
+  - id: users_create_create
+    function_name: create

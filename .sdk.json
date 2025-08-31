@@ -1,0 +1,793 @@
+{
+  "id": "ff3d5b67-7e42-44dc-9893-bb14da91cc59",
+  "tracked_paths": [
+    {
+      "editable": false,
+      "path": ".cursor/rules/python-sdk.mdc"
+    },
+    {
+      "editable": false,
+      "path": ".github/copilot-instructions.md"
+    },
+    {
+      "editable": true,
+      "path": ".github/workflows/publish.yml"
+    },
+    {
+      "editable": true,
+      "path": ".github/workflows/run-tests.yml"
+    },
+    {
+      "editable": true,
+      "path": ".gitignore"
+    },
+    {
+      "editable": false,
+      "path": "CLAUDE.md"
+    },
+    {
+      "editable": false,
+      "path": "GEMINI.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/client.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/environment.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/password/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/password/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/password/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/user/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/user/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/auth/user/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/fp/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/fp/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/fp/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/me/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/me/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/me/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/assignments/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/assignments/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/assignments/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/configs/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/configs/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/configs/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/label_extractor_testing/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/label_extractor_testing/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/label_extractor_testing/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/label_mapper_testing/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/label_mapper_testing/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/label_mapper_testing/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/request_testing/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/request_testing/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/request_testing/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/templates/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/templates/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/auto_labeling/templates/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/catalog/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/catalog/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/catalog/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/category_type_upload/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/category_type_upload/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/category_type_upload/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/category_types/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/category_types/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/category_types/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/comments/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/comments/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/comments/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/download/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/download/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/download/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/download_format/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/download_format/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/download_format/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/examples/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/examples/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/examples/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/examples/states/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/examples/states/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/examples/states/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/members/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/members/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/members/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/category_distribution/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/category_distribution/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/category_distribution/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/member_progress/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/member_progress/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/member_progress/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/progress/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/progress/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/progress/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/relation_distribution/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/relation_distribution/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/relation_distribution/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/span_distribution/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/span_distribution/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/metrics/span_distribution/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/my_role/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/my_role/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/my_role/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/relation_type_upload/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/relation_type_upload/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/relation_type_upload/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/relation_types/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/relation_types/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/relation_types/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/span_type_upload/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/span_type_upload/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/span_type_upload/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/span_types/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/span_types/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/span_types/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/tags/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/tags/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/tags/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/upload/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/upload/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/projects/upload/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/roles/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/roles/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/roles/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/complete/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/complete/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/complete/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/complete/okta_oauth2/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/complete/okta_oauth2/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/complete/okta_oauth2/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/links/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/links/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/social/links/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/tasks/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/tasks/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/tasks/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/tasks/status/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/tasks/status/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/tasks/status/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/users/README.md"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/users/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/resources/users/client.py"
+    },
+    {
+      "editable": true,
+      "path": "doccano_py/types/params/__init__.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/assignment.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/auto_labeling_config.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/category_type.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/comment.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/example.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/example_state.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/login.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/member.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/password_change.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/password_reset.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/password_reset_confirm.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/register.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/relation_type.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/social_login.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/span_type.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/tag.py"
+    },
+    {
+      "editable": false,
+      "path": "doccano_py/types/params/user_details.py"
+    },
+    {
+      "editable": true,
+      "path": "pyproject.toml"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_auth_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_auth_password_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_auth_user_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_fp_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_me_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_assignments_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_auto_labeling_configs_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_auto_labeling_label_extractor_testing_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_auto_labeling_label_mapper_testing_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_auto_labeling_request_testing_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_auto_labeling_templates_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_catalog_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_category_type_upload_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_category_types_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_comments_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_download_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_download_format_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_examples_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_examples_states_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_members_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_metrics_category_distribution_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_metrics_member_progress_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_metrics_progress_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_metrics_relation_distribution_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_metrics_span_distribution_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_my_role_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_relation_type_upload_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_relation_types_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_span_type_upload_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_span_types_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_tags_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_projects_upload_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_roles_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_social_complete_okta_oauth2_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_social_links_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_tasks_status_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_users_client.py"
+    }
+  ]
+}
